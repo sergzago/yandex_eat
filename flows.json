@@ -1,0 +1,1007 @@
+[
+    {
+        "id": "f67f430698520b06",
+        "type": "tab",
+        "label": "Товары Бренда",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f486d41adc358bad",
+        "type": "tab",
+        "label": "Остатки товаров",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4c92babbb1d0109c",
+        "type": "tab",
+        "label": "Цены",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "221383aad7c1b0e1",
+        "type": "tab",
+        "label": "Картинки",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f54e83fe62bbad61",
+        "type": "tab",
+        "label": "Поток 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ec621482cc0c9f32",
+        "type": "postgreSQLConfig",
+        "name": "",
+        "host": "s0026.ctmol.ru",
+        "hostFieldType": "str",
+        "port": "5430",
+        "portFieldType": "num",
+        "database": "postgres_db",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "postgres_user",
+        "userFieldType": "str",
+        "password": "postgres_password",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "d8ddadc1b330a238",
+        "type": "aws-s3-config",
+        "configname": "LentaTor",
+        "endpoint": "https://s3.yandexcloud.net",
+        "endpointType": "str",
+        "forcepathstyle": false,
+        "skiptlsverify": false,
+        "useIamRole": false,
+        "accessKeyId": "YCAJELygoIMCo0_iUv6Gr6arQ",
+        "accessKeyIdType": "str",
+        "secretAccessKey": "YCMbY9xLr-TCHaKU35IHJZBY61Xi7hvT4-0NNL78",
+        "secretAccessKeyType": "str",
+        "region": "",
+        "regionType": "str"
+    },
+    {
+        "id": "a9588ee75811911f",
+        "type": "MSSQL-CN",
+        "tdsVersion": "7_4",
+        "name": "S0002",
+        "server": "s0002.ctmol.ru",
+        "port": "1433",
+        "encyption": false,
+        "trustServerCertificate": false,
+        "database": "graymig",
+        "useUTC": false,
+        "connectTimeout": "15000",
+        "requestTimeout": "15000",
+        "cancelTimeout": "5000",
+        "pool": "5",
+        "parseJSON": false,
+        "enableArithAbort": true,
+        "readOnlyIntent": false
+    },
+    {
+        "id": "5a112b085c0cb2dc",
+        "type": "http in",
+        "z": "f67f430698520b06",
+        "name": "Товары",
+        "url": "/nomenclature/composition",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "fc63913d9388dac3"
+            ]
+        ]
+    },
+    {
+        "id": "4b1b95ce28737e87",
+        "type": "debug",
+        "z": "f67f430698520b06",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "042460396c331d67",
+        "type": "http response",
+        "z": "f67f430698520b06",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1250,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "fc63913d9388dac3",
+        "type": "function",
+        "z": "f67f430698520b06",
+        "name": "function 1",
+        "func": "var msg_out = {};\nmsg_out.headers = {};\nmsg_out.res = {};\nmsg_out.headers = {\"Authorization\": \"Bearer \" + msg.req.headers.authorization};\nmsg_out.res = msg.res;\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "4b1b95ce28737e87",
+                "e962f34e240fdbaf"
+            ]
+        ]
+    },
+    {
+        "id": "e962f34e240fdbaf",
+        "type": "http request",
+        "z": "f67f430698520b06",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://s0063.ctmol.ru:7999/security-validate/api/check",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 80,
+        "wires": [
+            [
+                "b2181823b1582131",
+                "4b1b95ce28737e87"
+            ]
+        ]
+    },
+    {
+        "id": "b2181823b1582131",
+        "type": "switch",
+        "z": "f67f430698520b06",
+        "name": "",
+        "property": "statusCode",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "200",
+                "vt": "str"
+            },
+            {
+                "t": "neq",
+                "v": "200",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 730,
+        "y": 80,
+        "wires": [
+            [
+                "1ad3455a27829abb"
+            ],
+            [
+                "c0d214c3db991256"
+            ]
+        ]
+    },
+    {
+        "id": "1ad3455a27829abb",
+        "type": "postgresql",
+        "z": "f67f430698520b06",
+        "name": "",
+        "query": "WITH categories_cte AS (\n    SELECT json_agg(\n        json_strip_nulls(\n            json_build_object(\n                'id', code,\n                'name', COALESCE(name, ''),\n                'parentId', COALESCE(parent_code, '')\n            )\n        )\n    ) AS categories\n    FROM yandex.zyandexcategory\n),\nimages_cte AS (\n    SELECT \n        erpcode,\n        json_agg(\n            json_strip_nulls(\n                json_build_object(\n                    'order', orders,\n                    'url', COALESCE(url, '')\n                )\n            )\n        ) AS images\n    FROM yandex.zyandeximages\n    GROUP BY erpcode\n),\nitems_cte AS (\n    SELECT json_agg(\n        json_strip_nulls(\n            json_build_object(\n                'barcode', json_strip_nulls(\n                    json_build_object(\n                        'type', 'ean13',\n                        'value', COALESCE(barcode, ''),\n                        'values', CASE \n                            WHEN barcodes IS NOT NULL AND barcodes != '' \n                            THEN string_to_array(barcodes, ',') \n                            ELSE ARRAY[COALESCE(barcode, '')] \n                        END,\n                        'weightEncoding', 'ean13-tail-gram-4'\n                    )\n                ),\n                'categoryId', COALESCE(categoryid, ''),\n                'description', json_strip_nulls(\n                    json_build_object(\n                        'composition', COALESCE(\"description.composition\", ''),\n                        'expiresIn', COALESCE(\"description.expiresIn\", 0),\n                        'general', COALESCE(\"description.general\", ''),\n                        'nutritionalValue', COALESCE(\"description.nutrtionalValue\", ''),\n                        'packageInfo', COALESCE(\"description.packageInfo\", ''),\n                        'purpose', COALESCE(\"description.purpose\", ''),\n                        'storageRequirements', COALESCE(\"description.storageRequirements\", ''),\n                        'vendorCountry', COALESCE(\"description.vendorCountry\", ''),\n                        'vendorName', COALESCE(\"description.vendorName:\", '')\n                    )\n                ),\n                'exciseValue', COALESCE(excisevalue, ''),\n                'id', COALESCE(cat.id::text, ''),\n                'images', COALESCE(img.images, '[]'::json),\n                'isCatchWeight', CASE \n                    WHEN iscatchweight IS NULL THEN NULL \n                    ELSE iscatchweight::boolean \n                END,\n                'labels', CASE \n                    WHEN labels IS NOT NULL AND labels != '' \n                    THEN string_to_array(labels, ',') \n                    ELSE '{}'::text[] \n                END,\n                'limitPerOrder', 3,\n                'markingType', COALESCE(markingtype, ''),\n                'measure', json_strip_nulls(\n                    json_build_object(\n                        'quantum', CASE \n                            WHEN \"measure.quantum\" IS NULL THEN NULL \n                            ELSE \"measure.quantum\"::numeric \n                        END,\n                        'unit', COALESCE(\"measure.unit\", ''),\n                        'value', CASE \n                            WHEN \"measure.value\" IS NULL THEN NULL \n                            ELSE \"measure.value\" \n                        END\n                    )\n                ),\n                'name', COALESCE(cat.name, ''),\n                'vat', COALESCE(vat, -1),\n                'vendorCode', vendorcode,\n                'vendorInn', vendorinn,\n                'volume', json_strip_nulls(\n                    json_build_object(\n                        'unit', COALESCE(\"volume.unit\", ''),\n                        'value', CASE \n                            WHEN \"volume.value\" IS NULL THEN NULL \n                            ELSE \"volume.value\" \n                        END\n                    )\n                ),\n                'pickupPointsGroupIds', ARRAY['']\n            )\n        )\n    ) AS items,\n    COUNT(*) AS total_count\n    FROM yandex.zyandexcatalog cat\n    LEFT JOIN images_cte img ON cat.id::text = img.erpcode::text\n)\nSELECT json_build_object(\n    'categories', (SELECT categories FROM categories_cte),\n    'items', (SELECT items FROM items_cte),\n    'totalCount', (SELECT total_count FROM items_cte)\n)::text AS result;",
+        "postgreSQLConfig": "ec621482cc0c9f32",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 910,
+        "y": 40,
+        "wires": [
+            [
+                "b4c519a91baf67f8"
+            ]
+        ]
+    },
+    {
+        "id": "b4c519a91baf67f8",
+        "type": "function",
+        "z": "f67f430698520b06",
+        "name": "function 8",
+        "func": "var msg_out = {};\nmsg_out.res = {};\nmsg_out.res = msg.res;\nmsg_out.statusCode = 200;\nmsg_out.headers = {\n    \"Content-Type\": \"application/json\"\n   };\nmsg_out.payload=msg.payload[0].result\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 80,
+        "wires": [
+            [
+                "042460396c331d67"
+            ]
+        ]
+    },
+    {
+        "id": "c0d214c3db991256",
+        "type": "function",
+        "z": "f67f430698520b06",
+        "name": "function 9",
+        "func": "var msg_out = {};\nmsg_out.res = {};\nmsg_out.res = msg.res;\n // Авторизация не прошла\n    msg_out.statusCode = 401;\n    msg_out.headers = {\n        \"Content-Type\": \"application/json\"\n    };\n    msg_out.payload = {\n        \"reason\": \"Неверный токен\"\n    };\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 160,
+        "wires": [
+            [
+                "042460396c331d67"
+            ]
+        ]
+    },
+    {
+        "id": "046af06e28c208b7",
+        "type": "http in",
+        "z": "f486d41adc358bad",
+        "name": "Остатки",
+        "url": "/nomenclature/:placeId/availability",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "ee4108aa986cb47f",
+                "028ae50ca13a6b04"
+            ]
+        ]
+    },
+    {
+        "id": "028ae50ca13a6b04",
+        "type": "debug",
+        "z": "f486d41adc358bad",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "f090ba4200890514",
+        "type": "http response",
+        "z": "f486d41adc358bad",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 850,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ee4108aa986cb47f",
+        "type": "function",
+        "z": "f486d41adc358bad",
+        "name": "function 3",
+        "func": "var msg_out = {};\nmsg_out.headers = {};\nmsg_out.req = {};\nmsg_out.res = {};\nmsg_out.headers = {\"Authorization\": \"Bearer \" + msg.req.headers.authorization};\nmsg_out.req = msg.req;\nmsg_out.res = msg.res;\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "028ae50ca13a6b04",
+                "3554d4672bbe0331"
+            ]
+        ]
+    },
+    {
+        "id": "3554d4672bbe0331",
+        "type": "http request",
+        "z": "f486d41adc358bad",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://s0063.ctmol.ru:7999/security-validate/api/check",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 80,
+        "wires": [
+            [
+                "028ae50ca13a6b04",
+                "b4e23c4bd6f05c40"
+            ]
+        ]
+    },
+    {
+        "id": "b4e23c4bd6f05c40",
+        "type": "function",
+        "z": "f486d41adc358bad",
+        "name": "function 4",
+        "func": "var msg_out = {};\nmsg_out.req = {};\nmsg_out.res = {};\nmsg_out.req = msg.req;\nmsg_out.res = msg.res;\nvar shop = msg.req.params.placeId;\nif (msg.statusCode === 200) {\n   msg_out.statusCode = 200;\n   msg_out.headers = {\n    \"Content-Type\": \"application/json\"\n   };\nmsg_out.payload = {\n        \"Shop\": shop,\n        \"items\": [\n            {\n                \"id\": 1,\n                \"stock\": 100\n            },\n            {\n                \"id\": 2,\n                \"stock\": 200\n            }\n        ]\n    };\n} else {\n    // Авторизация не прошла\n    msg_out.statusCode = 401;\n    msg_out.headers = {\n        \"Content-Type\": \"application/json\"\n    };\n    msg_out.payload = {\n        \"reason\": \"Неверный токен\"\n    };\n}\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 80,
+        "wires": [
+            [
+                "f090ba4200890514",
+                "028ae50ca13a6b04"
+            ]
+        ]
+    },
+    {
+        "id": "67ca2cc4545838c7",
+        "type": "http in",
+        "z": "4c92babbb1d0109c",
+        "name": "Цены",
+        "url": "/nomenclature/:placeId/prices",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "169d4bf49efb087d",
+                "bfc70bad3ef20e89"
+            ]
+        ]
+    },
+    {
+        "id": "bfc70bad3ef20e89",
+        "type": "debug",
+        "z": "4c92babbb1d0109c",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "2c68ff9c0d4cfa08",
+        "type": "http response",
+        "z": "4c92babbb1d0109c",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 890,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "169d4bf49efb087d",
+        "type": "function",
+        "z": "4c92babbb1d0109c",
+        "name": "function 5",
+        "func": "var msg_out = {};\nmsg_out.headers = {};\nmsg_out.req = {};\nmsg_out.res = {};\nmsg_out.headers = {\"Authorization\": \"Bearer \" + msg.req.headers.authorization};\nmsg_out.req = msg.req;\nmsg_out.res = msg.res;\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 80,
+        "wires": [
+            [
+                "bfc70bad3ef20e89",
+                "abc6f0ebee8b5614"
+            ]
+        ]
+    },
+    {
+        "id": "abc6f0ebee8b5614",
+        "type": "http request",
+        "z": "4c92babbb1d0109c",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://s0063.ctmol.ru:7999/security-validate/api/check",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 80,
+        "wires": [
+            [
+                "bfc70bad3ef20e89",
+                "fe00f61633806ef3"
+            ]
+        ]
+    },
+    {
+        "id": "fe00f61633806ef3",
+        "type": "function",
+        "z": "4c92babbb1d0109c",
+        "name": "function 6",
+        "func": "var msg_out = {};\nmsg_out.req = {};\nmsg_out.res = {};\nmsg_out.req = msg.req;\nmsg_out.res = msg.res;\nvar shop = msg.req.params.placeId;\nif (msg.statusCode === 200) {\n   msg_out.statusCode = 200;\n   msg_out.headers = {\n    \"Content-Type\": \"application/json\"\n   };\nmsg_out.payload = {\n        \"Shop\": shop,\n        \"items\": [\n        {\n            \"id\": 1,\n            \"oldPrice\": 239,\n            \"price\": 84,\n            \"vat\": 20\n        },\n        {\n            \"id\": 2,\n            \"oldPrice\": 239,\n            \"price\": 84,\n            \"vat\": 10\n        }\n      ]\n    };\n} else {\n    // Авторизация не прошла\n    msg_out.statusCode = 401;\n    msg_out.headers = {\n        \"Content-Type\": \"application/json\"\n    };\n    msg_out.payload = {\n        \"reason\": \"Неверный токен\"\n    };\n}\nreturn msg_out;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 80,
+        "wires": [
+            [
+                "2c68ff9c0d4cfa08",
+                "bfc70bad3ef20e89"
+            ]
+        ]
+    },
+    {
+        "id": "695c5df53ae9bd7e",
+        "type": "inject",
+        "z": "221383aad7c1b0e1",
+        "name": "",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "680a84728e0e62d5"
+            ]
+        ]
+    },
+    {
+        "id": "eb05a93db96458c9",
+        "type": "postgresql",
+        "z": "221383aad7c1b0e1",
+        "name": "ЗапросТоваров",
+        "query": "select distinct cast(zc.id as varchar) as erpcode from yandex.zyandexcatalog zc\n  where not exists (select 1 from yandex.zyandeximages where erpcode=cast(zc.id as varchar)) limit 1000",
+        "postgreSQLConfig": "ec621482cc0c9f32",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 520,
+        "y": 60,
+        "wires": [
+            [
+                "a20ca9dfe0cdc5e3",
+                "db243f8a1bca3541"
+            ]
+        ]
+    },
+    {
+        "id": "a96d9ccc1894ed12",
+        "type": "split",
+        "z": "221383aad7c1b0e1",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "property": "payload",
+        "x": 910,
+        "y": 60,
+        "wires": [
+            [
+                "6d64f37ce25cd2ca"
+            ]
+        ]
+    },
+    {
+        "id": "6d64f37ce25cd2ca",
+        "type": "function",
+        "z": "221383aad7c1b0e1",
+        "name": "function 7",
+        "func": "var msg1 = {};\nmsg1.erpcode = {};\nmsg1.erpcode = msg.payload.erpcode;\nconst baseURL = \"https://catalog.sparural.ru/catalogs-rest-service/api/public/file/v1/list/item/\"\nmsg1.payload = baseURL + msg.payload.erpcode;\nmsg1.url = msg1.payload\n\nreturn msg1;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 60,
+        "wires": [
+            [
+                "d19b6e0a0e29b274"
+            ]
+        ]
+    },
+    {
+        "id": "d19b6e0a0e29b274",
+        "type": "http request",
+        "z": "221383aad7c1b0e1",
+        "name": "ЗапросID",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1240,
+        "y": 60,
+        "wires": [
+            [
+                "ba67fa294014b08e"
+            ]
+        ]
+    },
+    {
+        "id": "fa54ae5658853fc6",
+        "type": "debug",
+        "z": "221383aad7c1b0e1",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1300,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "ba67fa294014b08e",
+        "type": "function",
+        "z": "221383aad7c1b0e1",
+        "name": "function 10",
+        "func": "var msg1 = {};\nmsg1.payload = {}\nmsg1.query = {}\nvar query = \"\";\nif (msg.statusCode===200)\n{\n  try {\n   msg.payload = JSON.parse(msg.payload); \n   var i=0;\n   if (msg.payload.length>0)\n   {\n      var index = msg.payload.length;\n      query = \"\";\n      for (i=0;i<index;i++)\n      {\n         query= query+\" insert into yandex.zyandeximages (erpcode,uid,orders,url) \\\n            values ('\"+msg.erpcode+\"','\"+ msg.payload[i].id+\"',\"+msg.payload[i].fileOrder+\",'\" +\n            \"https://catalog.sparural.ru/catalogs-rest-service/api/public/file/v1/\"+msg.payload[i].id+\"');\"\n      }\n   }\n   else\n   {\n      query= \"insert into yandex.zyandeximages (erpcode,uid,orders,url) \\\n            values ('\"+msg.erpcode+\"','',0,'');\"\n   } \n  } catch (err) {\n//  node.error(\"Ошибка парсинга JSON: \" + err.message, msg);\n//  return null;\n      query= \"insert into yandex.zyandeximages (erpcode,uid,orders,url) \\\n            values ('\"+msg.erpcode+\"','',0,'');\"\n  }\n}\nelse\n{\n      query= \"insert into yandex.zyandeximages (erpcode,uid,orders,url) \\\n            values ('\"+msg.erpcode+\"','',0,'');\"\n}\nmsg1.query = query;\nreturn msg1;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "051cf85822488638"
+            ]
+        ]
+    },
+    {
+        "id": "051cf85822488638",
+        "type": "postgresql",
+        "z": "221383aad7c1b0e1",
+        "name": "ДобавлениеКартинок",
+        "query": "",
+        "postgreSQLConfig": "ec621482cc0c9f32",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 420,
+        "y": 180,
+        "wires": [
+            [
+                "4087bae1c1a486dd"
+            ]
+        ]
+    },
+    {
+        "id": "680a84728e0e62d5",
+        "type": "postgresql",
+        "z": "221383aad7c1b0e1",
+        "name": "ОчисткаТаблицы",
+        "query": "delete FROM yandex.zyandeximages;",
+        "postgreSQLConfig": "ec621482cc0c9f32",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 310,
+        "y": 60,
+        "wires": [
+            [
+                "eb05a93db96458c9"
+            ]
+        ]
+    },
+    {
+        "id": "e00ab4944327a361",
+        "type": "catch",
+        "z": "221383aad7c1b0e1",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 930,
+        "y": 280,
+        "wires": [
+            [
+                "fa54ae5658853fc6"
+            ]
+        ]
+    },
+    {
+        "id": "a20ca9dfe0cdc5e3",
+        "type": "switch",
+        "z": "221383aad7c1b0e1",
+        "name": "",
+        "property": "payload.length",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "0",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 710,
+        "y": 60,
+        "wires": [
+            [
+                "a96d9ccc1894ed12"
+            ],
+            [
+                "702d91432236914d"
+            ]
+        ]
+    },
+    {
+        "id": "702d91432236914d",
+        "type": "function",
+        "z": "221383aad7c1b0e1",
+        "name": "function 11",
+        "func": "var msg1 = {};\nmsg1.payload = {};\nmsg1.payload='Game over'\nreturn msg1;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1110,
+        "y": 120,
+        "wires": [
+            [
+                "fa54ae5658853fc6"
+            ]
+        ]
+    },
+    {
+        "id": "4087bae1c1a486dd",
+        "type": "join",
+        "z": "221383aad7c1b0e1",
+        "name": "",
+        "mode": "custom",
+        "build": "array",
+        "property": "query",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": true,
+        "accumulate": false,
+        "timeout": "15",
+        "count": "1000",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "num",
+        "reduceFixup": "",
+        "x": 660,
+        "y": 180,
+        "wires": [
+            [
+                "cff95d2d6e21458f"
+            ]
+        ]
+    },
+    {
+        "id": "cff95d2d6e21458f",
+        "type": "function",
+        "z": "221383aad7c1b0e1",
+        "name": "function 12",
+        "func": "var msg1 = {};\nmsg1.payload = {};\nmsg1.payload='Game continue'\nreturn msg1;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 180,
+        "wires": [
+            [
+                "eb05a93db96458c9",
+                "fa54ae5658853fc6"
+            ]
+        ]
+    },
+    {
+        "id": "db243f8a1bca3541",
+        "type": "debug",
+        "z": "221383aad7c1b0e1",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload.length",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "6b78a25cc2e3bd5a",
+        "type": "parquet",
+        "z": "f54e83fe62bbad61",
+        "name": "",
+        "tempDir": "home/",
+        "option": "write",
+        "columns": [
+            {
+                "column": "ITEM_CODE",
+                "type": "UTF8"
+            },
+            {
+                "column": "U_CTM",
+                "type": "INT32"
+            },
+            {
+                "column": "U_SHELF_LIFE",
+                "type": "INT32"
+            },
+            {
+                "column": "UOM",
+                "type": "BYTE_ARRAY"
+            },
+            {
+                "column": "U_IMPORT",
+                "type": "INT32"
+            },
+            {
+                "column": "U_MATRIX",
+                "type": "BYTE_ARRAY"
+            },
+            {
+                "column": "U_BRAND_CODE",
+                "type": "UTF8"
+            },
+            {
+                "column": "U_BRAND_DESCR",
+                "type": "UTF8"
+            }
+        ],
+        "rcolumns": "",
+        "multi": "multiple",
+        "outputPty": "payload",
+        "outputPtyType": "msg",
+        "x": 620,
+        "y": 140,
+        "wires": [
+            [
+                "41a8cec2eab62275"
+            ]
+        ]
+    },
+    {
+        "id": "bfbbe6bd00fac8c3",
+        "type": "aws-s3-out",
+        "z": "f54e83fe62bbad61",
+        "aws": "d8ddadc1b330a238",
+        "bucket": "/lightning-tor",
+        "bucketType": "str",
+        "filename": "categ.json",
+        "localFilename": "home/categ.json",
+        "name": "",
+        "sendOutput": true,
+        "outputs": 1,
+        "x": 1000,
+        "y": 180,
+        "wires": [
+            [
+                "978ea1b1176dfccb"
+            ]
+        ]
+    },
+    {
+        "id": "0aa220ca52c16423",
+        "type": "inject",
+        "z": "f54e83fe62bbad61",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 60,
+        "wires": [
+            [
+                "333da093aafb6599"
+            ]
+        ]
+    },
+    {
+        "id": "978ea1b1176dfccb",
+        "type": "debug",
+        "z": "f54e83fe62bbad61",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1220,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "80be5fd32ddfc379",
+        "type": "catch",
+        "z": "f54e83fe62bbad61",
+        "name": "",
+        "scope": [
+            "bfbbe6bd00fac8c3"
+        ],
+        "uncaught": false,
+        "x": 980,
+        "y": 260,
+        "wires": [
+            [
+                "978ea1b1176dfccb"
+            ]
+        ]
+    },
+    {
+        "id": "333da093aafb6599",
+        "type": "MSSQL",
+        "z": "f54e83fe62bbad61",
+        "mssqlCN": "a9588ee75811911f",
+        "name": "",
+        "outField": "payload",
+        "returnType": 0,
+        "throwErrors": 1,
+        "query": "select * from lenta_catalog",
+        "modeOpt": "queryMode",
+        "modeOptType": "query",
+        "queryOpt": "payload",
+        "queryOptType": "editor",
+        "paramsOpt": "queryParams",
+        "paramsOptType": "none",
+        "rows": "rows",
+        "rowsType": "msg",
+        "parseMustache": true,
+        "params": [],
+        "x": 440,
+        "y": 140,
+        "wires": [
+            [
+                "6b78a25cc2e3bd5a",
+                "978ea1b1176dfccb"
+            ]
+        ]
+    },
+    {
+        "id": "41a8cec2eab62275",
+        "type": "file",
+        "z": "f54e83fe62bbad61",
+        "name": "",
+        "filename": "home/test.bin",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 840,
+        "y": 100,
+        "wires": [
+            [
+                "978ea1b1176dfccb"
+            ]
+        ]
+    }
+]
